@@ -1,20 +1,26 @@
 # eCourier site
 
-The eCourier marketing site. Arabic first (`/`, RTL), English second (`/en/`).
+The eCourier marketing site: seven pages in Arabic (`/`, RTL) and the same seven in English (`/en/`).
 
 Static HTML and CSS, no build step. Deployed on Cloudflare Pages as a direct upload, so what is in
 this repository is what gets served.
 
-- `index.html` - Arabic homepage (`lang="ar" dir="rtl"`)
-- `en/index.html` - English homepage
-- `assets/styles.css` - one stylesheet for both languages, logical properties so RTL and LTR share it
-- `assets/brand/` - logo and icon taken from the eCourier app (`public/brand/`)
+Pages, each in `/` and `/en/`: home, `system/`, `couriers/`, `pricing/`, `faq/`, `about/`, `contact/`.
+
+- `assets/v2.css`, `assets/v2.js` - one stylesheet and one script for both languages
+- `assets/fonts.css` - self-hosted Arabic and Latin fonts
+- `assets/img/` - product screenshots used across the pages
 - `_headers` - Cloudflare Pages response headers
 
-Design tokens (colours, radii, shadows, type) mirror the app's `src/app/globals.css`, so the product
-and the site look like one thing. Fonts: Alexandria for Arabic, Lexend for Latin, as in the app.
+## Source history
 
-Scope so far: homepage only. Product, pricing, about and contact pages come next.
+This version was recovered on Dec 10, 2026 from the deployment that served it
+(`https://ecourier-v2.pages.dev`). The build sources were lost with the workspace that produced
+them. It replaces the previous single-page homepage (Dec 9, 2026).
 
-The demo form has no receiving endpoint yet. It validates and then says plainly that nothing was
-sent, rather than showing a false confirmation.
+## Known gap
+
+The demo-request form on `contact/` posts to `/api/contact` on
+`https://structure.ecourier-site.pages.dev`, a preview deployment that holds the only copy of that
+Pages Function. The function source is not in this repository. Until it is rebuilt here, the form
+depends on that preview staying up.
